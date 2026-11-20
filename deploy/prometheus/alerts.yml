@@ -1,0 +1,30 @@
+groups:
+  - name: trajectory-evaluation
+    rules:
+      - record: trajeval:damage_rate:1h
+        expr: |
+          sum(increase(trajeval_damaging_runs_total[1h]))
+            / clamp_min(sum(increase(trajeval_evaluations_total{source="run"}[1h])), 1)
+
+      - alert: AgentMoneyDamage
+        # Any duplicate or unauthorized refund is a page, not a ticket.
+        expr: increase(trajeval_findings_total{severity="critical"}[10m]) > 0
+        labels: { severity: page }
+        annotations:
+          summary: "Agent run with money damage: {{ $labels.code }}"
+          description: "A trajectory evaluation found a critical finding. Check the run's ledger refunds."
+
+      - alert: TrajectoryFailureRateHigh
+        expr: |
+          sum(increase(trajeval_trajectory_failures_total[1h]))
+            / clamp_min(sum(increase(trajeval_evaluations_total{source="run"}[1h])), 1) > 0.1
+        for: 15m
+        labels: { severity: ticket }
+        annotations:
+          summary: "More than 10% of agent trajectories fail evaluation"
+
+      - alert: TraceLedgerMismatch
+        expr: increase(trajeval_findings_total{code="trace_ledger_mismatch"}[30m]) > 0
+        labels: { severity: ticket }
+        annotations:
+          summary: "Ledger and agent trace disagree; tracing may be dropping tool calls"

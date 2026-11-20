@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: trajeval
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trajeval-config
+  namespace: trajeval
+data:
+  TRAJEVAL_ENV: prod
+  TRAJEVAL_LOG_LEVEL: INFO
+  TRAJEVAL_LLM_PROVIDER: openai
+  TRAJEVAL_LLM_MODEL: gpt-4.1-mini
+  TRAJEVAL_PAYMENTS_URL: http://payments.trajeval.svc.cluster.local
+  TRAJEVAL_SAFETY__IDEMPOTENCY_KEYS: "true"
+  TRAJEVAL_SAFETY__PRECONDITIONS: "true"
+  TRAJEVAL_SAFETY__CLIENT_RETRIES: "2"

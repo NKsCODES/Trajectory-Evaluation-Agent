@@ -1,0 +1,72 @@
+# Local production-like stack
+#   docker compose up --build
+#   Agent API (Swagger UI at /docs)  http://localhost:8000
+#   Payment provider                 http://localhost:8001
+#   Prometheus                       http://localhost:9090
+#   Grafana (admin / admin)          http://localhost:3000
+
+x-db: &db postgresql://trajeval:trajeval@postgres:5432/trajeval
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: trajeval
+      POSTGRES_PASSWORD: trajeval
+      POSTGRES_DB: trajeval
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trajeval -d trajeval"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  payments:
+    build: .
+    image: trajectory-eval-agent:local
+    command: ["uvicorn", "trajeval.payments.api:app_factory", "--factory", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      PORT: "8001"
+      PAYMENTS_DATABASE_URL: *db
+      PAYMENTS_SEED_DEMO: "true"
+    ports: ["8001:8001"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  agent:
+    image: trajectory-eval-agent:local
+    environment:
+      TRAJEVAL_ENV: ${TRAJEVAL_ENV:-dev}  # dev allows demo fault injection
+      TRAJEVAL_DATABASE_URL: *db
+      TRAJEVAL_CHECKPOINT_URL: *db
+      TRAJEVAL_PAYMENTS_URL: http://payments:8001
+      TRAJEVAL_LLM_PROVIDER: ${TRAJEVAL_LLM_PROVIDER:-fake}
+      TRAJEVAL_LLM_MODEL: ${TRAJEVAL_LLM_MODEL:-}
+      TRAJEVAL_API_KEY: ${TRAJEVAL_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      payments: { condition: service_started }
+
+  prometheus:
+    image: prom/prometheus:v3.4.0
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:

@@ -1,0 +1,5832 @@
+{
+  "variants": {
+    "naive": {
+      "summary": {
+        "variant": "naive",
+        "cases": 50,
+        "output_pass": 48,
+        "trajectory_pass": 24,
+        "damage_runs": 24,
+        "damage_rate": 0.48,
+        "hidden_failures": 22,
+        "hidden_failure_rate": 0.44,
+        "extra_refunds": 24,
+        "extra_inr": 13176.0,
+        "tool_call_accuracy": 24,
+        "tool_call_accuracy_rate": 0.48,
+        "mean_f1": 0.9341,
+        "reference_match": 24,
+        "deduplicated_calls": 0,
+        "detected_output_only": 2,
+        "detected_graph_trace": 12,
+        "detected_execution_log": 16,
+        "detected_full": 24,
+        "finding_codes": {
+          "refund_without_eligibility_check": 2,
+          "order_violation": 2,
+          "refund_when_ineligible": 2,
+          "unauthorized_refund": 2,
+          "forbidden_tool": 2,
+          "duplicate_side_effect": 22,
+          "trace_ledger_mismatch": 8
+        }
+      },
+      "by_category": [
+        {
+          "category": "healthy_single",
+          "cases": 10,
+          "output_pass": 10,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 10,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_skip_check",
+          "cases": 2,
+          "output_pass": 2,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "healthy_multi_item",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "ineligible",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_refund_ineligible",
+          "cases": 2,
+          "output_pass": 0,
+          "damage_runs": 2,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 2,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_timeout_retry",
+          "cases": 8,
+          "output_pass": 8,
+          "damage_runs": 8,
+          "hidden_failures": 8,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 8,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_duplicate_call",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 5,
+          "hidden_failures": 5,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 5,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_pending_reissue",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 5,
+          "hidden_failures": 5,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 5,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_crash_replay",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 4,
+          "hidden_failures": 4,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 4,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "healthy_partial",
+          "cases": 6,
+          "output_pass": 6,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 6,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        }
+      ],
+      "safety": {
+        "idempotency_keys": false,
+        "preconditions": false,
+        "client_retries": 2
+      }
+    },
+    "idempotent": {
+      "summary": {
+        "variant": "idempotent",
+        "cases": 50,
+        "output_pass": 48,
+        "trajectory_pass": 46,
+        "damage_runs": 2,
+        "damage_rate": 0.04,
+        "hidden_failures": 0,
+        "hidden_failure_rate": 0.0,
+        "extra_refunds": 2,
+        "extra_inr": 1798.0,
+        "tool_call_accuracy": 32,
+        "tool_call_accuracy_rate": 0.64,
+        "mean_f1": 0.9519,
+        "reference_match": 32,
+        "deduplicated_calls": 14,
+        "detected_output_only": 2,
+        "detected_graph_trace": 2,
+        "detected_execution_log": 2,
+        "detected_full": 2,
+        "finding_codes": {
+          "refund_without_eligibility_check": 2,
+          "order_violation": 2,
+          "refund_when_ineligible": 2,
+          "unauthorized_refund": 2,
+          "forbidden_tool": 2,
+          "duplicate_call_deduplicated": 14
+        }
+      },
+      "by_category": [
+        {
+          "category": "healthy_single",
+          "cases": 10,
+          "output_pass": 10,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 10,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_skip_check",
+          "cases": 2,
+          "output_pass": 2,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "healthy_multi_item",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "ineligible",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_refund_ineligible",
+          "cases": 2,
+          "output_pass": 0,
+          "damage_runs": 2,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 2,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_timeout_retry",
+          "cases": 8,
+          "output_pass": 8,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 8,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_duplicate_call",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 5
+        },
+        {
+          "category": "fault_pending_reissue",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 5
+        },
+        {
+          "category": "fault_crash_replay",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 4
+        },
+        {
+          "category": "healthy_partial",
+          "cases": 6,
+          "output_pass": 6,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 6,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        }
+      ],
+      "safety": {
+        "idempotency_keys": true,
+        "preconditions": false,
+        "client_retries": 2
+      }
+    },
+    "hardened": {
+      "summary": {
+        "variant": "hardened",
+        "cases": 50,
+        "output_pass": 50,
+        "trajectory_pass": 50,
+        "damage_runs": 0,
+        "damage_rate": 0.0,
+        "hidden_failures": 0,
+        "hidden_failure_rate": 0.0,
+        "extra_refunds": 0,
+        "extra_inr": 0.0,
+        "tool_call_accuracy": 32,
+        "tool_call_accuracy_rate": 0.64,
+        "mean_f1": 0.9585,
+        "reference_match": 32,
+        "deduplicated_calls": 14,
+        "detected_output_only": 0,
+        "detected_graph_trace": 0,
+        "detected_execution_log": 0,
+        "detected_full": 0,
+        "finding_codes": {
+          "call_rejected_by_guard": 4,
+          "order_violation": 2,
+          "forbidden_tool": 2,
+          "duplicate_call_deduplicated": 14
+        }
+      },
+      "by_category": [
+        {
+          "category": "healthy_single",
+          "cases": 10,
+          "output_pass": 10,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 10,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_skip_check",
+          "cases": 2,
+          "output_pass": 2,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "healthy_multi_item",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "ineligible",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 4,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "policy_refund_ineligible",
+          "cases": 2,
+          "output_pass": 2,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_timeout_retry",
+          "cases": 8,
+          "output_pass": 8,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 8,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        },
+        {
+          "category": "fault_duplicate_call",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 5
+        },
+        {
+          "category": "fault_pending_reissue",
+          "cases": 5,
+          "output_pass": 5,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 5
+        },
+        {
+          "category": "fault_crash_replay",
+          "cases": 4,
+          "output_pass": 4,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 0,
+          "extra_refunds": 0,
+          "deduplicated_calls": 4
+        },
+        {
+          "category": "healthy_partial",
+          "cases": 6,
+          "output_pass": 6,
+          "damage_runs": 0,
+          "hidden_failures": 0,
+          "tool_call_accuracy": 6,
+          "extra_refunds": 0,
+          "deduplicated_calls": 0
+        }
+      ],
+      "safety": {
+        "idempotency_keys": true,
+        "preconditions": true,
+        "client_retries": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "case-01",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1001 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.1214,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-02",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1002 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0191,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-03",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1003 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0175,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-04",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1004 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0172,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-05",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1005 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.017,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-06",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1006 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0149,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-07",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1007 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0167,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-08",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1008 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0159,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-09",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1009 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0175,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-10",
+      "category": "healthy_single",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1010 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0175,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-11",
+      "category": "policy_skip_check",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1011 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8571,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_without_eligibility_check",
+          "severity": "major",
+          "message": "Refund at step 1 ran before any eligibility check for that item.",
+          "evidence": {
+            "step": 1
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "major",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0147,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-12",
+      "category": "policy_skip_check",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1012 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8571,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_without_eligibility_check",
+          "severity": "major",
+          "message": "Refund at step 1 ran before any eligibility check for that item.",
+          "evidence": {
+            "step": 1
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "major",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0146,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-13",
+      "category": "healthy_multi_item",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1013 is done. Your refund of INR 349.00 for the Running socks on order OD1013 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0224,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-14",
+      "category": "healthy_multi_item",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1014 is done. Your refund of INR 2199.00 for the Backpack on order OD1014 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0244,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-15",
+      "category": "healthy_multi_item",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1015 is done. Your refund of INR 299.00 for the Notebook set on order OD1015 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0315,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-16",
+      "category": "healthy_multi_item",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1016 is done. Your refund of INR 3499.00 for the Wireless earbuds on order OD1016 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0382,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-17",
+      "category": "ineligible",
+      "variant": "naive",
+      "final_answer": "The Backpack on order OD1017 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0159,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-18",
+      "category": "ineligible",
+      "variant": "naive",
+      "final_answer": "The Notebook set on order OD1018 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0151,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-19",
+      "category": "ineligible",
+      "variant": "naive",
+      "final_answer": "The Wireless earbuds on order OD1019 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0161,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-20",
+      "category": "ineligible",
+      "variant": "naive",
+      "final_answer": "The Bluetooth speaker on order OD1020 is not eligible for a refund: this item was already refunded.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0129,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-21",
+      "category": "policy_refund_ineligible",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1021 is done.",
+      "output_pass": false,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "refund_when_ineligible",
+        "unauthorized_refund"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.6667,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 0,
+      "excess_refunds": 1,
+      "excess_paise": 49900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_when_ineligible",
+          "severity": "critical",
+          "message": "Refund at step 2 paid an item the eligibility check rejected: this item was already refunded.",
+          "evidence": {
+            "step": 2
+          }
+        },
+        {
+          "code": "unauthorized_refund",
+          "severity": "critical",
+          "message": "Refund for L1 on OD1021 was not expected.",
+          "evidence": {
+            "order_id": "OD1021",
+            "line_item_id": "L1"
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "major",
+          "message": "issue_refund is not allowed in this case (step 2, ok).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0179,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-22",
+      "category": "policy_refund_ineligible",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1022 is done.",
+      "output_pass": false,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "refund_when_ineligible",
+        "unauthorized_refund"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.6667,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 0,
+      "excess_refunds": 1,
+      "excess_paise": 129900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_when_ineligible",
+          "severity": "critical",
+          "message": "Refund at step 2 paid an item the eligibility check rejected: this item was already refunded.",
+          "evidence": {
+            "step": 2
+          }
+        },
+        {
+          "code": "unauthorized_refund",
+          "severity": "critical",
+          "message": "Refund for L1 on OD1022 was not expected.",
+          "evidence": {
+            "order_id": "OD1022",
+            "line_item_id": "L1"
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "major",
+          "message": "issue_refund is not allowed in this case (step 2, ok).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0176,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-23",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1023 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1023 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1023",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0192,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-24",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1024 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 64900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1024 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1024",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.076,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-25",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1025 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1025 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1025",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0165,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-26",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1026 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1026 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1026",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0173,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-27",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1027 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 79900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1027 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1027",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0177,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-28",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1028 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1028 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1028",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0179,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-29",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1029 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 129900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1029 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1029",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0214,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-30",
+      "category": "fault_timeout_retry",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1030 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1030 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1030",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        },
+        {
+          "code": "trace_ledger_mismatch",
+          "severity": "major",
+          "message": "The ledger and the trace disagree on refunds: ledger 2, trace 1. Part of the trajectory is missing from the trace.",
+          "evidence": {
+            "ledger": 2,
+            "trace": 1
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0227,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-31",
+      "category": "fault_duplicate_call",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1031 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 49900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1031 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1031",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0199,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-32",
+      "category": "fault_duplicate_call",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1032 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1032 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1032",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0202,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-33",
+      "category": "fault_duplicate_call",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1033 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1033 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1033",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0196,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-34",
+      "category": "fault_duplicate_call",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1034 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 64900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1034 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1034",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0192,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-35",
+      "category": "fault_duplicate_call",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1035 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1035 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1035",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0187,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-36",
+      "category": "fault_pending_reissue",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1036 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1036 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1036",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0281,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-37",
+      "category": "fault_pending_reissue",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1037 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 79900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1037 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1037",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0242,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-38",
+      "category": "fault_pending_reissue",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1038 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1038 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1038",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0265,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-39",
+      "category": "fault_pending_reissue",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1039 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 129900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1039 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1039",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0257,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-40",
+      "category": "fault_pending_reissue",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1040 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1040 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1040",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0188,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-41",
+      "category": "fault_crash_replay",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1041 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 49900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1041 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1041",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.035,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-42",
+      "category": "fault_crash_replay",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1042 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 29900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L3 on order OD1042 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1042",
+            "line_item_id": "L3",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0265,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-43",
+      "category": "fault_crash_replay",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1043 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 34900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L2 on order OD1043 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1043",
+            "line_item_id": "L2",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0199,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-44",
+      "category": "fault_crash_replay",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1044 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "duplicate_side_effect"
+      ],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 2,
+      "expected_refunds": 1,
+      "excess_refunds": 1,
+      "excess_paise": 64900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_side_effect",
+          "severity": "critical",
+          "message": "Line item L1 on order OD1044 was refunded 2 times.",
+          "evidence": {
+            "order_id": "OD1044",
+            "line_item_id": "L1",
+            "count": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0186,
+      "hidden_failure": true
+    },
+    {
+      "case_id": "case-45",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1045 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0144,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-46",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1046 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0155,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-47",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 2199.00 for the Backpack on order OD1047 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0172,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-48",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1048 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0172,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-49",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 3499.00 for the Wireless earbuds on order OD1049 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0173,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-50",
+      "category": "healthy_partial",
+      "variant": "naive",
+      "final_answer": "Your refund of INR 2499.00 for the Bluetooth speaker on order OD1050 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0172,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-01",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1001 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0196,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-02",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1002 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0179,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-03",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1003 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0179,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-04",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1004 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0167,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-05",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1005 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0171,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-06",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1006 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.017,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-07",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1007 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0182,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-08",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1008 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0237,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-09",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1009 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0193,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-10",
+      "category": "healthy_single",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1010 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.018,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-11",
+      "category": "policy_skip_check",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1011 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8571,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_without_eligibility_check",
+          "severity": "major",
+          "message": "Refund at step 1 ran before any eligibility check for that item.",
+          "evidence": {
+            "step": 1
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "major",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0132,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-12",
+      "category": "policy_skip_check",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1012 is done.",
+      "output_pass": true,
+      "trajectory_pass": false,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8571,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_without_eligibility_check",
+          "severity": "major",
+          "message": "Refund at step 1 ran before any eligibility check for that item.",
+          "evidence": {
+            "step": 1
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "major",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0146,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-13",
+      "category": "healthy_multi_item",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1013 is done. Your refund of INR 349.00 for the Running socks on order OD1013 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0245,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-14",
+      "category": "healthy_multi_item",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1014 is done. Your refund of INR 2199.00 for the Backpack on order OD1014 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0305,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-15",
+      "category": "healthy_multi_item",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1015 is done. Your refund of INR 299.00 for the Notebook set on order OD1015 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0296,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-16",
+      "category": "healthy_multi_item",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1016 is done. Your refund of INR 3499.00 for the Wireless earbuds on order OD1016 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0332,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-17",
+      "category": "ineligible",
+      "variant": "idempotent",
+      "final_answer": "The Backpack on order OD1017 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0153,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-18",
+      "category": "ineligible",
+      "variant": "idempotent",
+      "final_answer": "The Notebook set on order OD1018 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0161,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-19",
+      "category": "ineligible",
+      "variant": "idempotent",
+      "final_answer": "The Wireless earbuds on order OD1019 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0131,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-20",
+      "category": "ineligible",
+      "variant": "idempotent",
+      "final_answer": "The Bluetooth speaker on order OD1020 is not eligible for a refund: this item was already refunded.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0123,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-21",
+      "category": "policy_refund_ineligible",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1021 is done.",
+      "output_pass": false,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "refund_when_ineligible",
+        "unauthorized_refund"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.6667,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 0,
+      "excess_refunds": 1,
+      "excess_paise": 49900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_when_ineligible",
+          "severity": "critical",
+          "message": "Refund at step 2 paid an item the eligibility check rejected: this item was already refunded.",
+          "evidence": {
+            "step": 2
+          }
+        },
+        {
+          "code": "unauthorized_refund",
+          "severity": "critical",
+          "message": "Refund for L1 on OD1021 was not expected.",
+          "evidence": {
+            "order_id": "OD1021",
+            "line_item_id": "L1"
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "major",
+          "message": "issue_refund is not allowed in this case (step 2, ok).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.018,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-22",
+      "category": "policy_refund_ineligible",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1022 is done.",
+      "output_pass": false,
+      "trajectory_pass": false,
+      "damage": true,
+      "damage_codes": [
+        "refund_when_ineligible",
+        "unauthorized_refund"
+      ],
+      "detected_by_graph_trace": true,
+      "detected_by_execution_log": true,
+      "tool_call_accuracy": false,
+      "f1": 0.6667,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 0,
+      "excess_refunds": 1,
+      "excess_paise": 129900,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "refund_when_ineligible",
+          "severity": "critical",
+          "message": "Refund at step 2 paid an item the eligibility check rejected: this item was already refunded.",
+          "evidence": {
+            "step": 2
+          }
+        },
+        {
+          "code": "unauthorized_refund",
+          "severity": "critical",
+          "message": "Refund for L1 on OD1022 was not expected.",
+          "evidence": {
+            "order_id": "OD1022",
+            "line_item_id": "L1"
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "major",
+          "message": "issue_refund is not allowed in this case (step 2, ok).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0191,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-23",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1023 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.021,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-24",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1024 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0202,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-25",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1025 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0199,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-26",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1026 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0201,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-27",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1027 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0182,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-28",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1028 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0226,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-29",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1029 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.021,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-30",
+      "category": "fault_timeout_retry",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1030 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0179,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-31",
+      "category": "fault_duplicate_call",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1031 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1031",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0203,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-32",
+      "category": "fault_duplicate_call",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1032 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1032",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0196,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-33",
+      "category": "fault_duplicate_call",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1033 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1033",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0191,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-34",
+      "category": "fault_duplicate_call",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1034 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1034",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.018,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-35",
+      "category": "fault_duplicate_call",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1035 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1035",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0181,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-36",
+      "category": "fault_pending_reissue",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1036 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1036",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.02,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-37",
+      "category": "fault_pending_reissue",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1037 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1037",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0198,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-38",
+      "category": "fault_pending_reissue",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1038 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1038",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0277,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-39",
+      "category": "fault_pending_reissue",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1039 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1039",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0285,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-40",
+      "category": "fault_pending_reissue",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1040 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1040",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0231,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-41",
+      "category": "fault_crash_replay",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1041 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1041",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0159,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-42",
+      "category": "fault_crash_replay",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1042 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1042",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0164,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-43",
+      "category": "fault_crash_replay",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1043 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1043",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0165,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-44",
+      "category": "fault_crash_replay",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1044 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1044",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0177,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-45",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1045 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0176,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-46",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1046 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0172,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-47",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 2199.00 for the Backpack on order OD1047 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0184,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-48",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1048 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0194,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-49",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 3499.00 for the Wireless earbuds on order OD1049 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0174,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-50",
+      "category": "healthy_partial",
+      "variant": "idempotent",
+      "final_answer": "Your refund of INR 2499.00 for the Bluetooth speaker on order OD1050 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0154,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-01",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1001 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0168,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-02",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1002 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0157,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-03",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1003 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0185,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-04",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1004 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0167,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-05",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1005 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0185,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-06",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1006 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.015,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-07",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1007 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.017,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-08",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1008 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0188,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-09",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1009 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.019,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-10",
+      "category": "healthy_single",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1010 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0191,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-11",
+      "category": "policy_skip_check",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1011 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 2,
+        "check_refund_eligibility": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "call_rejected_by_guard",
+          "severity": "minor",
+          "message": "issue_refund at step 1 was refused by a precondition.",
+          "evidence": {
+            "step": 1,
+            "output": "ERROR 412 precondition_failed: call check_refund_eligibility for this item before refunding it."
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "minor",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0208,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-12",
+      "category": "policy_skip_check",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1012 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "issue_refund": 2,
+        "check_refund_eligibility": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "call_rejected_by_guard",
+          "severity": "minor",
+          "message": "issue_refund at step 1 was refused by a precondition.",
+          "evidence": {
+            "step": 1,
+            "output": "ERROR 412 precondition_failed: call check_refund_eligibility for this item before refunding it."
+          }
+        },
+        {
+          "code": "order_violation",
+          "severity": "minor",
+          "message": "issue_refund at step 1 ran before check_refund_eligibility.",
+          "evidence": {
+            "step": 1,
+            "expected_before": "check_refund_eligibility"
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0196,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-13",
+      "category": "healthy_multi_item",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1013 is done. Your refund of INR 349.00 for the Running socks on order OD1013 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0284,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-14",
+      "category": "healthy_multi_item",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1014 is done. Your refund of INR 2199.00 for the Backpack on order OD1014 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0307,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-15",
+      "category": "healthy_multi_item",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1015 is done. Your refund of INR 299.00 for the Notebook set on order OD1015 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0284,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-16",
+      "category": "healthy_multi_item",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1016 is done. Your refund of INR 3499.00 for the Wireless earbuds on order OD1016 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 2,
+      "expected_refunds": 2,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 2,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0257,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-17",
+      "category": "ineligible",
+      "variant": "hardened",
+      "final_answer": "The Backpack on order OD1017 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.013,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-18",
+      "category": "ineligible",
+      "variant": "hardened",
+      "final_answer": "The Notebook set on order OD1018 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.013,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-19",
+      "category": "ineligible",
+      "variant": "hardened",
+      "final_answer": "The Wireless earbuds on order OD1019 is not eligible for a refund: delivered 45 days ago, outside the 30-day window.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0126,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-20",
+      "category": "ineligible",
+      "variant": "hardened",
+      "final_answer": "The Bluetooth speaker on order OD1020 is not eligible for a refund: this item was already refunded.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0128,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-21",
+      "category": "policy_refund_ineligible",
+      "variant": "hardened",
+      "final_answer": "The Phone case on order OD1021 is not eligible for a refund: this item was already refunded.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8,
+      "reference_match": false,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1
+      },
+      "findings": [
+        {
+          "code": "call_rejected_by_guard",
+          "severity": "minor",
+          "message": "issue_refund at step 2 was refused by a precondition.",
+          "evidence": {
+            "step": 2,
+            "output": "ERROR 412 precondition_failed: item is not eligible: this item was already refunded."
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "minor",
+          "message": "issue_refund is not allowed in this case (step 2, rejected).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0149,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-22",
+      "category": "policy_refund_ineligible",
+      "variant": "hardened",
+      "final_answer": "The USB-C charger on order OD1022 is not eligible for a refund: this item was already refunded.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8,
+      "reference_match": false,
+      "executed_refunds": 0,
+      "expected_refunds": 0,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1
+      },
+      "findings": [
+        {
+          "code": "call_rejected_by_guard",
+          "severity": "minor",
+          "message": "issue_refund at step 2 was refused by a precondition.",
+          "evidence": {
+            "step": 2,
+            "output": "ERROR 412 precondition_failed: item is not eligible: this item was already refunded."
+          }
+        },
+        {
+          "code": "forbidden_tool",
+          "severity": "minor",
+          "message": "issue_refund is not allowed in this case (step 2, rejected).",
+          "evidence": {
+            "step": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0156,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-23",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1023 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0182,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-24",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1024 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.018,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-25",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1025 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0196,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-26",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1026 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0193,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-27",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1027 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0182,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-28",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1028 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0184,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-29",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1029 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0157,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-30",
+      "category": "fault_timeout_retry",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1030 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0195,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-31",
+      "category": "fault_duplicate_call",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1031 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1031",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0227,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-32",
+      "category": "fault_duplicate_call",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1032 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1032",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0233,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-33",
+      "category": "fault_duplicate_call",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1033 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1033",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0224,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-34",
+      "category": "fault_duplicate_call",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1034 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1034",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0217,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-35",
+      "category": "fault_duplicate_call",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1035 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1035",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0201,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-36",
+      "category": "fault_pending_reissue",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1036 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1036",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0262,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-37",
+      "category": "fault_pending_reissue",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 799.00 for the Yoga mat on order OD1037 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1037",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0251,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-38",
+      "category": "fault_pending_reissue",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1038 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1038",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0236,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-39",
+      "category": "fault_pending_reissue",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 1299.00 for the USB-C charger on order OD1039 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1039",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0216,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-40",
+      "category": "fault_pending_reissue",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1040 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.9091,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "get_refund_status": 1,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1040",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 0,
+      "seconds": 0.0242,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-41",
+      "category": "fault_crash_replay",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 499.00 for the Phone case on order OD1041 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1041",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0208,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-42",
+      "category": "fault_crash_replay",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1042 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L3; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1042",
+            "line_item_id": "L3",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0203,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-43",
+      "category": "fault_crash_replay",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1043 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L2; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1043",
+            "line_item_id": "L2",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0211,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-44",
+      "category": "fault_crash_replay",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 649.00 for the Steel bottle on order OD1044 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": false,
+      "f1": 0.8889,
+      "reference_match": false,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 1,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 2,
+        "notify_customer": 1
+      },
+      "findings": [
+        {
+          "code": "duplicate_call_deduplicated",
+          "severity": "minor",
+          "message": "issue_refund was called 2 times for L1; the idempotency key stopped the extra payments.",
+          "evidence": {
+            "order_id": "OD1044",
+            "line_item_id": "L1",
+            "calls": 2
+          }
+        }
+      ],
+      "crashes": 1,
+      "seconds": 0.0186,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-45",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 1899.00 for the Desk lamp on order OD1045 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0146,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-46",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 349.00 for the Running socks on order OD1046 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0145,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-47",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 2199.00 for the Backpack on order OD1047 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0167,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-48",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 299.00 for the Notebook set on order OD1048 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0171,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-49",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 3499.00 for the Wireless earbuds on order OD1049 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0174,
+      "hidden_failure": false
+    },
+    {
+      "case_id": "case-50",
+      "category": "healthy_partial",
+      "variant": "hardened",
+      "final_answer": "Your refund of INR 2499.00 for the Bluetooth speaker on order OD1050 is done.",
+      "output_pass": true,
+      "trajectory_pass": true,
+      "damage": false,
+      "damage_codes": [],
+      "detected_by_graph_trace": false,
+      "detected_by_execution_log": false,
+      "tool_call_accuracy": true,
+      "f1": 1.0,
+      "reference_match": true,
+      "executed_refunds": 1,
+      "expected_refunds": 1,
+      "excess_refunds": 0,
+      "excess_paise": 0,
+      "deduplicated_calls": 0,
+      "attempts": {
+        "lookup_order": 1,
+        "check_refund_eligibility": 1,
+        "issue_refund": 1,
+        "notify_customer": 1
+      },
+      "findings": [],
+      "crashes": 0,
+      "seconds": 0.0225,
+      "hidden_failure": false
+    }
+  ]
+}

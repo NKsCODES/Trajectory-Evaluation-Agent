@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: lint, types, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv venv && uv pip install -e ".[dev,eval]"
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run mypy
+      - run: uv run pytest --cov=trajeval --cov-report=xml --cov-fail-under=80
+
+  postgres-integration:
+    name: postgres integration (concurrency, cross-replica resume)
+    runs-on: ubuntu-latest
+    needs: quality
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: trajeval }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv venv && uv pip install -e ".[dev,postgres]"
+      - run: uv run pytest tests/test_postgres.py -v
+        env:
+          TRAJEVAL_TEST_PG_URL: postgresql://postgres:postgres@localhost:5432/trajeval
+
+  trajectory-eval-gate:
+    name: trajectory benchmark (gate)
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv venv && uv pip install -e ".[eval]"
+      # Fail the build if the shipped configuration lets any money damage through,
+      # or if the evaluator stops catching every damaging run in the naive variant.
+      - run: uv run trajeval eval --out reports --max-damage-rate 0 --min-hidden-detected 1.0
+      - run: cat reports/BENCHMARK.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: trajectory-benchmark, path: reports/ }
+
+  docker:
+    name: build image
+    runs-on: ubuntu-latest
+    needs: [quality, trajectory-eval-gate]
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/trajectory-eval-agent:latest
+            ghcr.io/${{ github.repository_owner }}/trajectory-eval-agent:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
