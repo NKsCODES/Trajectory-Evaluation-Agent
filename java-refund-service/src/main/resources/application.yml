@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: java-refund-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/refunds}
+    username: ${DB_USER:refunds}
+    password: ${DB_PASSWORD:refunds}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update   # use Flyway/Liquibase migrations for real production schemas
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# API clients. Configure SHA-256 hashes of keys through environment variables; never commit plaintext keys.
+refund:
+  security:
+    clients:
+      - name: ops-dashboard
+        key-sha256: ${READER_KEY_SHA256:0000000000000000000000000000000000000000000000000000000000000000}
+        roles: [PAYMENTS_READ]
+      - name: refund-worker
+        key-sha256: ${REFUNDER_KEY_SHA256:0000000000000000000000000000000000000000000000000000000000000000}
+        roles: [PAYMENTS_READ, REFUNDS_WRITE]
+      - name: checkout
+        key-sha256: ${ADMIN_KEY_SHA256:0000000000000000000000000000000000000000000000000000000000000000}
+        roles: [PAYMENTS_READ, PAYMENTS_WRITE, REFUNDS_WRITE]

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:refunds;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+# Test-only keys: test-reader-key, test-refunder-key, test-admin-key
+refund:
+  security:
+    clients:
+      - name: reader
+        key-sha256: c84e0916ac2bc43a1821afb14a4daac8ecc1d16aa4f6bbb47e998f557074058b
+        roles: [PAYMENTS_READ]
+      - name: refunder
+        key-sha256: bf5c45a0d4056ec34734f2ea6f02494b58d905ac51dc9d3cb7718552f3e6d74d
+        roles: [PAYMENTS_READ, REFUNDS_WRITE]
+      - name: admin
+        key-sha256: 944650a7cd0f9e14d5c4fb15edbffb7fa45fb9ed36a4fa9be3d7e5476ae51bd9
+        roles: [PAYMENTS_READ, PAYMENTS_WRITE, REFUNDS_WRITE]

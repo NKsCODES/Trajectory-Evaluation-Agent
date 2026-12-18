@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: refunds
+      POSTGRES_USER: refunds
+      POSTGRES_PASSWORD: refunds
+    ports:
+      - "5432:5432"
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/refunds
+      DB_USER: refunds
+      DB_PASSWORD: refunds
+      # SHA-256 of demo keys (demo-reader-key, demo-refunder-key, demo-admin-key). Use your own in real deployments.
+      READER_KEY_SHA256: ${READER_KEY_SHA256}
+      REFUNDER_KEY_SHA256: ${REFUNDER_KEY_SHA256}
+      ADMIN_KEY_SHA256: ${ADMIN_KEY_SHA256}
+    ports:
+      - "8080:8080"
